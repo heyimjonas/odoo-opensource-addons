@@ -24,7 +24,7 @@ Usage: <field name="line_ids" widget="one2many_search"/>
             "x2many_list_search/static/src/fields/one2many_search.xml",
         ],
     },
-    "images": ["static/description/icon.png"],
+    "images": ["static/description/banner.jpg"],
     "license": "LGPL-3",
     "installable": True,
     "auto_install": False,
