@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- x2many field with a search input instead of the stock control-panel buttons.
+         An "Add Line" button sits beside the pager so records can still be added while
+         the row filter hides the core "Add a line" row. The pager wrapper always
+         renders; the pager only shows when the list spans several pages. -->
+    <t t-name="one2many_search.Field" t-inherit="web.X2ManyField" t-inherit-mode="primary">
+        <xpath expr="//t[@t-if='displayControlPanelButtons']" position="replace">
+            <div class="o_o2m_search_wrap">
+                <i class="fa fa-search"/>
+                <input type="search" class="o_o2m_search_input"
+                    placeholder="Search..."
+                    t-ref="searchInput"
+                    t-on-input="onSearchInput"/>
+            </div>
+        </xpath>
+        <xpath expr="//div[contains(@class,'o_cp_pager')]" position="attributes">
+            <attribute name="t-if"></attribute>
+            <attribute name="class" add="d-flex align-items-center gap-2" separator=" "/>
+        </xpath>
+        <xpath expr="//Pager" position="attributes">
+            <attribute name="t-if">props.record.data[props.name].count > props.record.data[props.name].limit</attribute>
+        </xpath>
+        <xpath expr="//Pager" position="before">
+            <button type="button" class="btn btn-secondary btn-sm o_o2m_add_line"
+                t-on-click.stop.prevent="() => this.onAdd({ editable: this.archInfo.editable })">
+                Add Line
+            </button>
+        </xpath>
+    </t>
+</templates>

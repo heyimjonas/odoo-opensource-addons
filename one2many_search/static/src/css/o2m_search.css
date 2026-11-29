@@ -1,0 +1,33 @@
+.o_o2m_search_wrap {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+}
+
+.o_o2m_search_wrap > i {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.o_o2m_search_input {
+    width: 420px;
+    max-width: 100%;
+    height: 32px;
+    padding: 0 10px 0 30px;
+    border: 1px solid var(--o-border-color, #ced4da);
+    border-radius: 4px;
+    background: transparent;
+}
+
+.o_o2m_search_input:focus {
+    outline: none;
+    border-color: #007acc;
+}
+
+.o_o2m_add_line {
+    white-space: nowrap;
+}

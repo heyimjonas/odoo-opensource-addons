@@ -1,0 +1,62 @@
+<section style="font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; color:#2b2b2b; max-width:960px; margin:0 auto; padding:24px 16px; line-height:1.55;">
+
+  <div style="text-align:center; padding:32px 16px; background:#eaf3fb; border-radius:8px;">
+    <h1 style="margin:0 0 8px; font-size:2.2rem; color:#007acc;">One2many Search</h1>
+    <p style="margin:0; font-size:1.1rem; color:#555;">
+      Search every row of a One2many / Many2many list, across all pages, without leaving the form.
+    </p>
+    <p style="margin:16px 0 0;">
+      <span style="display:inline-block; padding:4px 12px; background:#007acc; color:#fff; border-radius:12px; font-size:.85rem;">Odoo 18</span>
+      <span style="display:inline-block; padding:4px 12px; background:#cfe4f5; color:#004b7c; border-radius:12px; font-size:.85rem;">LGPL-3</span>
+      <span style="display:inline-block; padding:4px 12px; background:#cfe4f5; color:#004b7c; border-radius:12px; font-size:.85rem;">Depends only on web</span>
+    </p>
+  </div>
+
+  <h2 style="margin-top:36px; color:#007acc;">The problem</h2>
+  <p>
+    Long line lists in Odoo forms are paginated (for example 1-80 / 241). To find one line you have to
+    page through the list by eye. A plain text filter on the visible rows doesn't help either: it only
+    sees the current page, so records on other pages are never found.
+  </p>
+
+  <h2 style="margin-top:36px; color:#007acc;">What this module does</h2>
+  <ul>
+    <li><b>Search box on the field.</b> Type text; rows that don't contain it are hidden.</li>
+    <li><b>Searches all pages.</b> While a term is typed, the whole relation is loaded into the list, so matches on any page show up.</li>
+    <li><b>Restores pagination.</b> Clear the box and the original page size comes back.</li>
+    <li><b>Add Line stays available.</b> Searching hides the core "Add a line" row, so an <i>Add Line</i> button is placed next to the pager.</li>
+    <li><b>Works on any x2many list.</b> Read-only and editable lists, inline or in tabs.</li>
+    <li><b>No data model changes.</b> Pure web client widget: no new models, no access rules, no migrations.</li>
+  </ul>
+
+  <h2 style="margin-top:36px; color:#007acc;">Usage</h2>
+  <p>Set the widget on the field in your form view:</p>
+  <pre style="background:#1e1e1e; color:#f8f8f2; padding:14px 16px; border-radius:6px; overflow:auto;"><code>&lt;field name="line_ids" widget="one2many_search"/&gt;
+
+&lt;!-- with a custom list --&gt;
+&lt;field name="line_ids" widget="one2many_search"&gt;
+    &lt;list editable="bottom"&gt;
+        &lt;field name="name"/&gt;
+        &lt;field name="qty"/&gt;
+    &lt;/list&gt;
+&lt;/field&gt;</code></pre>
+
+  <h2 style="margin-top:36px; color:#007acc;">Installation</h2>
+  <ol>
+    <li>Copy <code>one2many_search</code> into your add-ons path.</li>
+    <li>Restart Odoo and update the Apps list.</li>
+    <li>Install <b>One2many Search</b>.</li>
+    <li>Add <code>widget="one2many_search"</code> to the fields you want.</li>
+  </ol>
+
+  <h2 style="margin-top:36px; color:#007acc;">Good to know</h2>
+  <ul>
+    <li>The filter matches the text shown in rows (case-insensitive), not hidden fields.</li>
+    <li>Loading all records while searching is meant for lists up to a few thousand lines.</li>
+    <li>Registers the widget key <code>one2many_search</code>. Do not install it together with another module that registers the same key.</li>
+  </ul>
+
+  <div style="margin-top:40px; padding:16px; background:#eaf3fb; border-radius:8px; text-align:center; font-size:.9rem; color:#555;">
+    Odoo 18 &middot; LGPL-3 &middot; Technical name: <code>one2many_search</code>
+  </div>
+</section>
