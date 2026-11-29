@@ -12,7 +12,7 @@ import { X2ManyField, x2ManyField } from "@web/views/fields/x2many/x2many_field"
  * the previous page size is restored when the box is emptied.
  */
 export class One2ManySearchField extends X2ManyField {
-    static template = "one2many_search.Field";
+    static template = "x2many_list_search.Field";
 
     setup() {
         super.setup(...arguments);

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 {
-    "name": "One2many Search",
+    "name": "X2Many List Search",
     "version": "18.0.1.0.0",
     "category": "Extra Tools",
     "summary": "Search box with add-line button for One2many/Many2many list fields, across all pages",
@@ -19,9 +19,9 @@ Usage: <field name="line_ids" widget="one2many_search"/>
     "data": [],
     "assets": {
         "web.assets_backend": [
-            "one2many_search/static/src/css/o2m_search.css",
-            "one2many_search/static/src/fields/one2many_search.js",
-            "one2many_search/static/src/fields/one2many_search.xml",
+            "x2many_list_search/static/src/css/o2m_search.css",
+            "x2many_list_search/static/src/fields/one2many_search.js",
+            "x2many_list_search/static/src/fields/one2many_search.xml",
         ],
     },
     "images": ["static/description/icon.png"],

@@ -4,7 +4,7 @@
          An "Add Line" button sits beside the pager so records can still be added while
          the row filter hides the core "Add a line" row. The pager wrapper always
          renders; the pager only shows when the list spans several pages. -->
-    <t t-name="one2many_search.Field" t-inherit="web.X2ManyField" t-inherit-mode="primary">
+    <t t-name="x2many_list_search.Field" t-inherit="web.X2ManyField" t-inherit-mode="primary">
         <xpath expr="//t[@t-if='displayControlPanelButtons']" position="replace">
             <div class="o_o2m_search_wrap">
                 <i class="fa fa-search"/>
